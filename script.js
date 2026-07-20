@@ -1,9 +1,26 @@
 function bukaUndangan(){
 
-    document.getElementById("cover").style.display = "none";
-    document.getElementById("content").style.display = "block";
+  const musik = document.getElementById("musik");
+  const musicBtn = document.getElementById("musicBtn");
+  const cover = document.getElementById("cover");
+  const content = document.getElementById("content");
+	
 
-    document.getElementById("musik").play();
+    cover.style.transition = "opacity 1s";
+    cover.style.opacity = "0";
+
+    setTimeout(function(){
+
+        cover.style.display = "none";
+
+        content.classList.add("show");
+
+      musik.play();
+
+     musicBtn.style.display = "block";
+     musicBtn.classList.add("playing");
+
+    },1000);
 
 }
 
@@ -29,3 +46,90 @@ setInterval(function(){
     document.getElementById("detik").innerHTML = detik;
 
 },1000);
+
+const params = new URLSearchParams(window.location.search);
+
+const tamu = params.get("to");
+
+if(tamu){
+
+    document.getElementById("tamu").innerHTML =
+    "Kepada Yth.<br><b>" + tamu + "</b>";
+
+}
+
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(function(entries){
+
+    entries.forEach(function(entry){
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:0.2
+});
+
+sections.forEach(function(section){
+
+    observer.observe(section);
+
+});
+
+const gallery = document.querySelectorAll(".gallery img");
+
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImg = document.getElementById("lightbox-img");
+
+gallery.forEach(function(img){
+
+    img.onclick=function(){
+
+        lightbox.style.display="flex";
+
+        lightboxImg.src=this.src;
+
+    }
+
+});
+
+lightbox.onclick=function(){
+
+    lightbox.style.display="none";
+
+}
+
+const musicBtn = document.getElementById("musicBtn");
+const musik = document.getElementById("musik");
+
+
+musicBtn.onclick = function(){
+
+    if(musik.paused){
+
+        musik.play();
+        musicBtn.classList.add("playing");
+
+    }else{
+
+        musik.pause();
+        musicBtn.classList.remove("playing");
+
+    }
+
+}
+
+window.addEventListener("scroll", function(){
+
+    let posisi = window.pageYOffset;
+
+    document.body.style.backgroundPositionY = posisi * 0.3 + "px";
+
+});
