@@ -6,7 +6,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Undangan Pernikahan</title>
 
     <link rel="stylesheet" href="style.css">
@@ -23,7 +23,9 @@
         <h1>Wakwaw & Pasangan</h1>
 
         <p>20 September 2026</p>
-
+        
+		<p id="tamu"></p>
+		
         <button onclick="bukaUndangan()">
             Buka Undangan
         </button>
@@ -193,6 +195,15 @@
 	<audio id="musik" loop>
     <source src="music/musik.mp3" type="audio/mpeg">
 </audio>
+<div id="lightbox" class="lightbox">
+
+    <span class="close">&times;</span>
+
+    <img id="lightbox-img">
+
+</div>
+
+<button id="musicBtn" class="music-btn">🎵</button>
 
 </body>
 </html>
